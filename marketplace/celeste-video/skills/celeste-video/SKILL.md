@@ -15,7 +15,7 @@ The storyboard (`video/storyboard.json` in the user's project) is the single sou
 
 1. Look for the engine entry point with Glob, in controlled places only: `celeste-video-engine/skills/celeste-video/scripts/cv.mjs` under the user's home folder (`~`, `%USERPROFILE%` on Windows; the location suggested in `ENGINE.md`), or a folder the user has given you in this conversation. Do not scan the whole disk.
 2. Not found: ask the user where the engine is installed.
-3. Not installed: say so plainly. Explain what it is, its prerequisites and the manual install from `ENGINE.md`, and wait. Never download, clone, install or run anything without the user's explicit agreement. Never pipe a download into a shell (`curl ... | bash`, `irm ... | iex`). Do not pretend a step ran: without the engine you can still write and review the storyboard JSON, but say that nothing was built or rendered.
+3. Not installed: say so plainly. Explain what it is, its prerequisites and the manual install from `ENGINE.md`, and wait. Never download, clone, install or run anything without the user's explicit agreement. Never feed a downloaded script straight into a shell interpreter: save it, let the user read it, and run it as a file only if they agree. Do not pretend a step ran: without the engine you can still write and review the storyboard JSON, but say that nothing was built or rendered.
 4. Found: call its folder `<ENGINE_DIR>` (the folder that contains `scripts/cv.mjs`). Every command below is:
 
    ```

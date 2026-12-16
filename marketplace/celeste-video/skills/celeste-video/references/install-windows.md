@@ -7,9 +7,9 @@ Two parts: the **plugin** (this skill: instructions only) and the **engine** (th
 | Need | Check | Install |
 | --- | --- | --- |
 | Claude Code | `claude --version` | https://claude.com/claude-code |
-| Git | `git --version` | `winget install Git.Git` |
-| Node.js 20+ (with npm) | `node -v` | `winget install OpenJS.NodeJS.LTS` |
-| Python 3.10-3.13 (only for narration) | `py --version` | `winget install Python.Python.3.12` |
+| Git | `git --version` | https://git-scm.com/downloads |
+| Node.js 20+ (with npm) | `node -v` | https://nodejs.org (LTS) |
+| Python 3.10-3.13 (only for narration) | `py --version` | https://www.python.org/downloads |
 | FFmpeg | nothing to do | bundled by Remotion (`npm install`); a system FFmpeg is used if present |
 | Playwright (only for captures) | - | `npm install --save-dev playwright-core` in the project |
 | Free RAM | `node <ENGINE_DIR>\scripts\cv.mjs doctor` | renders need ~1.6 GB free; close heavy apps otherwise |
