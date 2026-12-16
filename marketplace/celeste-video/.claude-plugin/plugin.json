@@ -1,6 +1,6 @@
 {
   "name": "celeste-video",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Video production skill by Leonel Awouma (Céleste Corp brand): turns a plain-language brief into a storyboard, then drives the separately installed open-source Celeste Video engine (Remotion, Piper narration, music, captions) to render an MP4 that is checked before delivery.",
   "author": {
     "name": "Leonel Awouma",
