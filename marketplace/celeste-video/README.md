@@ -22,7 +22,7 @@ The plugin contains **no executable code** and pre-approves **no command**.
 
 ## What you need: the Celeste Video engine
 
-Rendering is done by the open-source Celeste Video engine, installed separately (Node.js 20+, plus Python and Piper for narration). See [ENGINE.md](ENGINE.md) for prerequisites, the manual install (`git clone`), commands, updates and limits.
+Rendering is done by the open-source Celeste Video engine, installed separately (Node.js 20+, plus Python and Piper for narration). See [ENGINE.md](ENGINE.md) for prerequisites, where to get the engine, commands, updates and limits.
 
 When you ask for a video, Claude first looks for the engine. If it is missing, Claude explains how to install it and waits; it never installs or downloads anything without your agreement. When it is present, Claude proposes each engine command and you approve it through Claude Code's normal permission prompt. Without the engine, Claude can still write and review the storyboard, but no video is produced.
 

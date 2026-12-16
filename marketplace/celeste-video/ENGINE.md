@@ -19,25 +19,17 @@ The `celeste-video` plugin contains instructions and reference documents only. T
 
 Disk: Remotion + headless Chrome about 700 MB per video project; Piper environment about 170 MB plus 60-80 MB per voice, shared in `~/.celeste-video` (Windows: `%USERPROFILE%\.celeste-video`).
 
-## Install (manual)
+## Install
 
-1. Clone the repository to a folder of your choice. The skill looks first in `~/celeste-video-engine`:
+This plugin neither ships the engine nor fetches it. Get it from its own page and follow the install instructions there:
 
-   ```
-   git clone https://github.com/LeonelAwouma/skills.git ~/celeste-video-engine
-   ```
+https://github.com/LeonelAwouma/skills/tree/main/skills/celeste-video
 
-   The engine folder (`<ENGINE_DIR>`) is then `~/celeste-video-engine/skills/celeste-video`. Anywhere else works too: tell Claude the path.
+Put it where you like. The skill looks first in `~/celeste-video-engine` (Windows: `%USERPROFILE%\celeste-video-engine`); anywhere else works, just tell Claude the path. `<ENGINE_DIR>` is whichever folder holds `scripts/cv.mjs`.
 
-2. Check it:
+Once it is in place, ask Claude for an environment check. `doctor` only reads your environment (Node, Remotion in the current folder, FFmpeg, memory, Piper, voices, Playwright) and prints what is missing.
 
-   ```
-   node ~/celeste-video-engine/skills/celeste-video/scripts/cv.mjs doctor
-   ```
-
-   `doctor` only reads your environment (Node, Remotion in the current folder, FFmpeg, memory, Piper, voices, Playwright) and prints what is missing.
-
-3. Optional, only if you want narration: `node <ENGINE_DIR>/scripts/cv.mjs voice setup --yes` creates the Piper environment and downloads the default French voice (about 250 MB, from PyPI and Hugging Face). Claude always asks before proposing it.
+For narration, the engine's `voice setup` step creates the Piper environment and downloads the default French voice (about 250 MB, from PyPI and Hugging Face). Claude always asks before proposing it.
 
 Do **not** also copy the engine folder into `.claude/skills/`: its own `SKILL.md` has the same name as this plugin's skill and the two would compete. Keep the engine in a normal folder and let the plugin drive it.
 
@@ -65,7 +57,7 @@ All commands run from the video project folder (or add `--project <dir>`), as `n
 
 ## Update
 
-`git pull` in the clone. Then, in each video project that should get the new engine code: `cv init . --upgrade` (refreshes `src/engine`, `components`, `scenes`, `design`; your `video/` folder, `cv.config.json` and `package.json` are never overwritten).
+Update the engine from its own page. Then, in each video project that should get the new engine code: `cv init . --upgrade` (refreshes `src/engine`, `components`, `scenes`, `design`; your `video/` folder, `cv.config.json` and `package.json` are never overwritten).
 
 ## Diagnose
 

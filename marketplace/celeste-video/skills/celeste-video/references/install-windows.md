@@ -22,12 +22,11 @@ Install `celeste-video` from the Claude plugin directory with `/plugin` in Claud
 
 ## 2. Install the engine (once)
 
-```powershell
-git clone https://github.com/LeonelAwouma/skills.git $env:USERPROFILE\celeste-video-engine
-node $env:USERPROFILE\celeste-video-engine\skills\celeste-video\scripts\cv.mjs doctor
-```
+The engine is a separate open-source tool. Get it from its own page and follow the install instructions there:
 
-`<ENGINE_DIR>` is then `%USERPROFILE%\celeste-video-engine\skills\celeste-video`, the folder the skill looks in first. Another folder works: tell Claude where it is. Do not copy the engine into `.claude\skills` (its own `SKILL.md` would clash with the plugin's skill of the same name).
+https://github.com/LeonelAwouma/skills/tree/main/skills/celeste-video
+
+The skill looks first in `%USERPROFILE%\celeste-video-engine`, so `<ENGINE_DIR>` is then `%USERPROFILE%\celeste-video-engine\skills\celeste-video`. Another folder works: tell Claude where it is. Do not copy the engine into `.claude\skills` (its own `SKILL.md` would clash with the plugin's skill of the same name).
 
 ## 3. First run in a new project
 
@@ -49,12 +48,12 @@ CV render                            # out\<slug>-9x16.mp4, verified
 
 ## 4. Uninstall
 
-Plugin: `/plugin` -> uninstall `celeste-video`. Engine: delete the clone folder. Optional cleanup: `%USERPROFILE%\.celeste-video` (Piper + voices), a project's `node_modules`, `.cv`, `out`.
+Plugin: `/plugin` -> uninstall `celeste-video`. Engine: delete its folder. Optional cleanup: `%USERPROFILE%\.celeste-video` (Piper + voices), a project's `node_modules`, `.cv`, `out`.
 
 ## 5. Offline / corporate networks
 
-First use needs internet for: `git clone`, `npm install`, Chrome Headless Shell, Google Fonts (first render), Piper (`pip`) and voice models. After that renders work offline except for fonts not yet cached.
+First use needs internet for: getting the engine, the project's npm dependencies, Chrome Headless Shell, Google Fonts (first render), Piper and voice models. After that renders work offline except for fonts not yet cached.
 
 ## 6. Updating
 
-Plugin: updated through `/plugin`. Engine: `git pull` in the clone. In projects: `cv init . --upgrade` refreshes `src/engine`, `components`, `scenes`, `design` (your `video/` folder, `cv.config.json` and `package.json` are never overwritten).
+Plugin: updated through `/plugin`. Engine: update it from its own page. In projects: `cv init . --upgrade` refreshes `src/engine`, `components`, `scenes`, `design` (your `video/` folder, `cv.config.json` and `package.json` are never overwritten).

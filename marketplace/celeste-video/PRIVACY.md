@@ -50,7 +50,7 @@ None of this is synced, uploaded or made available to the publisher. It stays on
 
 The plugin makes no network request. The engine makes network requests only in these cases, each triggered by a command you approve:
 
-1. **Getting the engine**: `git clone` / `git pull` from GitHub, run by you (see `ENGINE.md`).
+1. **Getting the engine**: you download and update it from GitHub yourself, outside this plugin (see `ENGINE.md`).
 2. **`cv init`**: `npm install` against your configured npm registry to download Remotion and its headless Chrome renderer.
 3. **`cv voice setup --yes`**: `pip install piper-tts` (PyPI) and the download of Piper voice models from the Hugging Face `rhasspy/piper-voices` repository. Never run without the explicit `--yes` confirmation.
 4. **`cv voice info <name>`** for a voice not in the bundled catalogue: one HTTPS GET to the public `MODEL_CARD` file of that model on huggingface.co, with a generic `User-Agent` and no data about you or your project.
